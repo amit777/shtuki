@@ -1,0 +1,40 @@
+# Absolute shtuki
+
+What would an absolute shtuka over the integers have to remember about differentiation at a prime?
+
+This research notebook studies that question through the Frobenius action and theta derivatives in the [Lean formalization of the Riemann hypothesis](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e). The working hypothesis is that the orders of differentiation available at each embedding must be shared across the Frobenius terms that meet there.
+
+**Status** · Exploratory, AI-assisted research. The notes distinguish the upstream Lean declarations from the mathematical arguments and finite computations developed here. The new arguments await independent review and Lean formalization. A global construction of absolute shtuki remains open.
+
+## A test case
+
+At the inert prime 3, take four embeddings in a Frobenius cycle. Each term uses three derivatives at its source and one at its destination. With exactly three derivatives at each embedding, two neighboring terms cannot both be used. Adding one derivative at every embedding allows all four terms to be used together.
+
+| Orders around the cycle | Prime sum | Minimum 3-adic valuation of the jet |
+| --- | ---: | ---: |
+| (3, 3, 3, 3) | 0 | 2 |
+| (4, 4, 4, 4) | 0 | 0 |
+
+The prime sum agrees in both cases. Yet every jet in the first lattice at that order is divisible by 9, while the second admits a unit. [The calculation on a CM curve](inert-jets.md#5-independent-test-on-a-cm-curve) explains the distinction. These examples use freely chosen orders, outside the global weight assumptions of the Lean estimates.
+
+## Read the research
+
+1. [What the Lean proof of RH suggests about absolute shtuki](absolute-shtuki.md) traces the local weights to Frobenius and proposes a model over Fontaine’s period ring.
+2. [An integral test for absolute shtuki](inert-jets.md) compares that model with actual theta jets. It gives a candidate exact formula when each order is below $p^2$ and a lower bound in higher degrees.
+3. [Research log](RESEARCH_LOG.md) records the evidence, limitations, and open questions. The next question concerns the Hecke operator on the allowed source lattice at exceptional primes.
+
+## Reproduce the examples
+
+Use Python 3.10 or later with the standard library. Run these commands from the repository root, or run `make check`.
+
+```sh
+python3 check_couplings.py
+python3 integral_jets.py
+python3 verify_jets.py
+```
+
+The first script checks the Frobenius pairings. The second prints exact rational predictions and section valuations. The third compares predictions with independently computed derivatives. It covers all 6,561 orders in the first range at 3, and separately 3,060 orders of total degree at most 14 at each of 3 and 13. The samples overlap. The checks do not run Lean.
+
+For offline reading, `make html` builds the two notes with MathML using Make, sed, and Pandoc (tested with Pandoc 3.12.1). The Markdown files are the sources.
+
+Corrections and counterexamples are welcome in [Issues](https://github.com/amit777/shtuki/issues). Please identify the note and section, and include the prime and derivative orders for computational examples.

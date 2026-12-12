@@ -1,0 +1,37 @@
+# Research log
+
+Entries record what changed, how it was checked, and where the argument stops. The source links in each note pin the Lean revision used for that analysis.
+
+## 2026-12-12 · Frobenius and multiplicity
+
+**Question.** Can one recover the prime weights and theta couplings from a single Frobenius action?
+
+**Source analysis.** [Note 1](absolute-shtuki.md) traces the partner permutation, height-two formal group, and divisibility estimates through the [original submission](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005) and [readable revision](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e). The project inspected the sources without rebuilding them.
+
+**Proposed interpretation.** Keeping the two conjugate orientations and averaging over inertia recovers the split, inert, and ramified weights. In the inert case a pairing of Frobenius iterates gives the reduced couplings. Replacing the generator of Fontaine’s kernel by the scalar $p$ preserves the crystalline determinant and the normalized couplings. This leaves the position of the modification undetermined.
+
+**Finite check.** [check_couplings.py](check_couplings.py) compared 1,100 monomials and checked their gradients. It checked signed transitions and inertia averaging through exponent 9 for 11 inert primes, 9 split primes, and the ramified prime 9239.
+
+## 2026-12-12 · Integral jets at inert primes
+
+**Question.** Can the period-ring comparison distinguish the two candidate ideals and predict a jet valuation computed from the curve?
+
+**Argument under review.** [Note 2](inert-jets.md) obtains the degree $[y/p^e-w]_+$ from inverse Frobenius translates of Fontaine’s kernel. The alternative ideal $(p)$ loses the decay in $e$. For a single isolated pair in the first range, the predicted jet valuation is the floor of the first comparison degree. When pairs share embeddings, the proposed formula imposes one constraint per embedding.
+
+**Evidence.** [integral_jets.py](integral_jets.py) computes derivatives on the curve $Y^2=X^3-35X-98$. [verify_jets.py](verify_jets.py) checks the following samples using exact arithmetic.
+
+| Sample | Outcome |
+| --- | --- |
+| Each of four orders from 0 through 8 at 3 | All 6,561 agree with the proposed formula using minima over lower theta coefficients. |
+| Total order at most 14 at 3 | All 2,556 in range agree by direct parameter enumeration. Across all 3,060 orders the rounded general bound falls short by one in 517 cases. |
+| Total order at most 14 at 13 | All 3,060 orders agree by direct parameter enumeration. This covers only part of the first range. |
+| Third Frobenius iterate at 3 | Orders (27, 0, 0, 1), (54, 0, 0, 2), and (81, 0, 0, 3) give valuations 9, 18, and 28. |
+
+**Limitation.** The local parameter ring allows more multipliers than a prescribed global source space might allow. Local tests alone cannot determine the index loss at exceptional primes.
+
+## Open questions
+
+- [ ] **Source lattice.** Identify which integral multipliers arise from allowed sections. Compute the elementary divisors of the scaled Hecke operator in a small example and compare them with the index allowed in [MarkOperator](https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/New/UpperBound/Divisibility/MarkOperator.lean#L14-L53).
+- [ ] **Proof review.** Independently check the three-variable coefficient congruence and the removal of denominators in Section 3 of Note 2. Formalize the finite optimization lemma separately from the CM input.
+- [ ] **Higher orders.** Explain when the integral factor changes the lower bound, starting with the order (0, 0, 0, 8) at 3.
+- [ ] **Global compatibility.** Test the comparison at ramified primes and across levels, then identify what additional data would supply the Archimedean metric.
