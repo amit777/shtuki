@@ -37,9 +37,19 @@ Entries record what changed, how it was checked, and where the argument stops. T
 
 **Priority.** The [original Lean submission](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/IncomingBounds/IncomingBound.lean#L12-L28) already contains the real flow constraints. [Shtuka Observatory](https://github.com/cole-dexter/absolute-shtuka/blob/be393862feac6c927245c8c6792c39dba7e68ac8/COUPLED-DERIVATIVES.md#L56-L89) derives the two-place optimization for a different space of multipliers. The present verification concerns the integral parameter lattice. Priority for that formula has not been established.
 
+## 2026-12-12 · Audit of the local lattice
+
+**Result.** [Note 4](lattice-audit.md) proves that for a fixed permutation and unit, the lattice identity in Note 3 is equivalent to the frame congruence modulo $p$. The congruence implies the left inverse. The converse follows in degree $p+1$ without the binary argument.
+
+**Counterexample.** Shearing the two-cycle at 5 by $\sqrt5$ preserves both the integral left inverse and the residue-field frame. The sixth derivative along the second coordinate has valuation $1/2$ and attains the minimum. Replacing the original congruence by residue-field agreement would predict $1$.
+
+**Shorter proof.** Splitting $X$ into $X+TX$ forces a hypothetical first nonintegral coefficient to have both exponents at most $p$. The known integrality through total degree $p^2-1$ after correction rules this out. [CoefficientDescent.lean](CoefficientDescent.lean) checks this induction under the split coefficient equations and an interior binomial unit hypothesis.
+
+**Checks.** [audit_lattice.py](audit_lattice.py) recomputed the theta coefficients from duplication. For each of the corrected section and the parameter it checked 33,345 index orbits across the eight-variable box at 3 and the four-variable box at 5. All passed. Both deliberate coefficient errors were detected at both primes. [LiftCongruence.lean](LiftCongruence.lean), [Polarization.lean](Polarization.lean) and [ParameterSpan.lean](ParameterSpan.lean) check further abstract steps. All six local modules passed fresh kernel replay. This was an internal audit.
+
 ## Open questions
 
 - [ ] **Source lattice.** Identify which integral multipliers arise from allowed sections. Compute the elementary divisors of the scaled Hecke operator in a small example and compare them with the index allowed in [MarkOperator](https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/New/UpperBound/Divisibility/MarkOperator.lean#L14-L53).
-- [ ] **Proof review.** Seek independent review and formalize the reduction from the CM theta section to the two algebraic lemmas, including the parity test in Section 2 of Note 3.
+- [ ] **Proof review.** Seek independent review. Derive the split coefficient identities in Section 3 of Note 4 in Lean and connect the local lemmas to the CM theta series and derivative functional.
 - [ ] **Higher orders.** Explain when the integral factor changes the lower bound, starting with the order (0, 0, 0, 8) at 3.
 - [ ] **Global compatibility.** Test the comparison at ramified primes and across levels, then identify what additional data would supply the Archimedean metric.

@@ -7,7 +7,9 @@ lang: en
 
 **Verdict.** The exact formula in [the integral test](inert-jets.md) follows under its stated CM, frame and degree hypotheses. The strict cutoff matters. At a pair of distinct neighboring places, orders $(p^2,1)$ give valuation $p$, while extending the formula would give $p-1$.
 
-This second proof uses a two-variable parity calculation. It avoids the three-variable extraction of a logarithm coefficient and the Artin–Hasse exponential in the first argument. Two parts have been checked in Lean. The analytic reduction is a written argument using the cited upstream results. The claim concerns the full local lattice with arbitrary integral parameter multipliers. It does not determine the minimum over a smaller space of global sections or establish originality.
+This second proof uses a two-variable parity calculation. It avoids the three-variable extraction of a logarithm coefficient and the Artin–Hasse exponential in the first argument. The analytic reduction is a written argument using the cited upstream results. The claim concerns the full local lattice with arbitrary integral parameter multipliers. It does not determine the minimum over a smaller space of global sections or establish originality.
+
+The [follow-up audit](lattice-audit.md) checks additional steps in Lean and shows that the frame congruence alone implies the integral left inverse. It proves the converse for the lattice identity in Section 3 and gives a counterexample to reducing only modulo the maximal ideal.
 
 ## 1. Statement and inputs
 

@@ -2,6 +2,7 @@ PYTHON ?= python3
 PANDOC ?= pandoc
 LEAN ?= lean
 LEANCHECKER ?= leanchecker
+MODULES := ExactJets BinaryCancellation LiftCongruence Polarization ParameterSpan CoefficientDescent
 
 .PHONY: check check-lean html
 check:
@@ -9,21 +10,24 @@ check:
 	$(PYTHON) integral_jets.py
 	$(PYTHON) verify_jets.py
 	$(PYTHON) check_binary.py
+	$(PYTHON) audit_lattice.py
 
 check-lean:
 	@set -eu; out=$$(mktemp -d); trap 'rm -f "$$out"/*.olean*; rmdir "$$out"' EXIT; \
-	    $(LEAN) -DwarningAsError=true -o "$$out/ExactJets.olean" ExactJets.lean; \
-	    $(LEAN) -DwarningAsError=true -o "$$out/BinaryCancellation.olean" BinaryCancellation.lean; \
-	    for mod in ExactJets BinaryCancellation; do \
+	    for mod in $(MODULES); do \
+	        $(LEAN) -DwarningAsError=true -o "$$out/$$mod.olean" "$$mod.lean"; \
+	    done; \
+	    for mod in $(MODULES); do \
 	        LEAN_PATH="$$out" $(LEANCHECKER) $(if $(FRESH),--fresh) -v "$$mod"; \
 	    done
 
-html: absolute-shtuki.html inert-jets.html verification.html
+html: absolute-shtuki.html inert-jets.html verification.html lattice-audit.html
 
 # Keep the source links readable on GitHub and the HTML links usable offline.
 %.html: %.md templates/header.html Makefile
 	sed -e 's/](absolute-shtuki\.md)/](absolute-shtuki.html)/g' \
 	    -e 's/](inert-jets\.md)/](inert-jets.html)/g' \
-	    -e 's/](verification\.md)/](verification.html)/g' "$<" | \
+	    -e 's/](verification\.md)/](verification.html)/g' \
+	    -e 's/](lattice-audit\.md)/](lattice-audit.html)/g' "$<" | \
 	    $(PANDOC) --standalone --from=markdown --to=html5 --math-method=mathml \
 	    --include-in-header=templates/header.html --output="$@"
