@@ -29,9 +29,17 @@ Entries record what changed, how it was checked, and where the argument stops. T
 
 **Limitation.** The local parameter ring allows more multipliers than a prescribed global source space might allow. Local tests alone cannot determine the index loss at exceptional primes.
 
+## 2026-12-12 · Verification and the first excluded order
+
+**Result.** The [second proof](verification.md) derives the same image ideal for every coordinate below $p^2$. A single even coefficient of the theta addition identity controls all potentially nonintegral terms of the binary correction. For an isolated pair of distinct neighbors at $(p^2,1)$ the valuation is $p$. Extending the formula would give $p-1$.
+
+**Checks.** [BinaryCancellation.lean](BinaryCancellation.lean) checks the cleared factorials and the cancellation implication modulo $p$. [ExactJets.lean](ExactJets.lean) proves the precise image of the finite convolution including attainment. Both passed kernel replay with Lean 4.37.0-rc1. The CM reduction is a written proof. [check_binary.py](check_binary.py) checked 29,267 binary coefficients, all 625 first-range orders of a two-cycle at 5, and valuation 3 at $(9,1,0,0)$ at 3.
+
+**Priority.** The [original Lean submission](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/IncomingBounds/IncomingBound.lean#L12-L28) already contains the real flow constraints. [Shtuka Observatory](https://github.com/cole-dexter/absolute-shtuka/blob/be393862feac6c927245c8c6792c39dba7e68ac8/COUPLED-DERIVATIVES.md#L56-L89) derives the two-place optimization for a different space of multipliers. The present verification concerns the integral parameter lattice. Priority for that formula has not been established.
+
 ## Open questions
 
 - [ ] **Source lattice.** Identify which integral multipliers arise from allowed sections. Compute the elementary divisors of the scaled Hecke operator in a small example and compare them with the index allowed in [MarkOperator](https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/New/UpperBound/Divisibility/MarkOperator.lean#L14-L53).
-- [ ] **Proof review.** Independently check the three-variable coefficient congruence and the removal of denominators in Section 3 of Note 2. Formalize the finite optimization lemma separately from the CM input.
+- [ ] **Proof review.** Seek independent review and formalize the reduction from the CM theta section to the two algebraic lemmas, including the parity test in Section 2 of Note 3.
 - [ ] **Higher orders.** Explain when the integral factor changes the lower bound, starting with the order (0, 0, 0, 8) at 3.
 - [ ] **Global compatibility.** Test the comparison at ramified primes and across levels, then identify what additional data would supply the Archimedean metric.

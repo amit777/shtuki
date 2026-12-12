@@ -6,3 +6,7 @@ __pycache__/
 .env.*
 /absolute-shtuki.html
 /inert-jets.html
+/verification.html
+*.olean
+*.olean.*
+*.ilean

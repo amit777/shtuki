@@ -7,7 +7,7 @@ lang: en
 
 **A positive result and a limitation.** The Frobenius translates of the kernel of Fontaine's map give exactly the real-valued positive part in the prime sum. On the actual theta lattice, the first step gives the correct whole number of factors of $p$ for an isolated pair. With several pairs one must impose a shared constraint at every embedding. At $p=3$ the independent terms can all be zero while **every jet of the specified order is divisible by 9**.
 
-This is a follow-up to the [first note](absolute-shtuki.md). The local comparison, the proposed formula below and the tests build on the linked inputs from the [Lean source][guide] at revision `d2b019f`. The argument here has not been formalized in Lean, and this project has not rebuilt the RH proof. The calculation gives a condition on a proposed absolute shtuka. It leaves the global construction open.
+This is a follow-up to the [first note](absolute-shtuki.md). The local comparison, the proposed formula below and the tests build on the linked inputs from the [Lean source][guide] at revision `d2b019f`. The [verification note](verification.md) gives a second proof of the first-range formula, two Lean checks and a counterexample at the cutoff. This project has not rebuilt the RH proof. The calculation gives a condition on a proposed absolute shtuka. It leaves the global construction open.
 
 ## 1. The two predictions
 
