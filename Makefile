@@ -2,9 +2,10 @@ PYTHON ?= python3
 PANDOC ?= pandoc
 LEAN ?= lean
 LEANCHECKER ?= leanchecker
-MODULES := ExactJets BinaryCancellation LiftCongruence Polarization ParameterSpan CoefficientDescent
+LAKE ?= lake
+MODULES := ExactJets FourCycle BinaryCancellation LiftCongruence Polarization ParameterSpan CoefficientDescent
 
-.PHONY: check check-lean html
+.PHONY: check check-lean check-mathlib html
 check:
 	$(PYTHON) check_couplings.py
 	$(PYTHON) integral_jets.py
@@ -13,13 +14,17 @@ check:
 	$(PYTHON) audit_lattice.py
 
 check-lean:
-	@set -eu; out=$$(mktemp -d); trap 'rm -f "$$out"/*.olean*; rmdir "$$out"' EXIT; \
+	@set -eu; out=$$(mktemp -d); trap 'rm -f "$$out"/*.olean* "$$out"/*.ir "$$out"/*.ir.sig; rmdir "$$out"' EXIT; \
 	    for mod in $(MODULES); do \
-	        $(LEAN) -DwarningAsError=true -o "$$out/$$mod.olean" "$$mod.lean"; \
+	        LEAN_PATH="$$out" $(LEAN) -DwarningAsError=true -o "$$out/$$mod.olean" "$$mod.lean"; \
 	    done; \
 	    for mod in $(MODULES); do \
 	        LEAN_PATH="$$out" $(LEANCHECKER) $(if $(FRESH),--fresh) -v "$$mod"; \
 	    done
+
+check-mathlib:
+	$(LAKE) build Shtuki
+	$(LAKE) env $(LEANCHECKER) -v CoefficientDescent Rescaling PadicRescaling
 
 html: absolute-shtuki.html inert-jets.html verification.html lattice-audit.html
 

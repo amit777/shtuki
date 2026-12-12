@@ -47,9 +47,17 @@ Entries record what changed, how it was checked, and where the argument stops. T
 
 **Checks.** [audit_lattice.py](audit_lattice.py) recomputed the theta coefficients from duplication. For each of the corrected section and the parameter it checked 33,345 index orbits across the eight-variable box at 3 and the four-variable box at 5. All passed. Both deliberate coefficient errors were detected at both primes. [LiftCongruence.lean](LiftCongruence.lean), [Polarization.lean](Polarization.lean) and [ParameterSpan.lean](ParameterSpan.lean) check further abstract steps. All six local modules passed fresh kernel replay. This was an internal audit.
 
+## 2026-12-12 · Rescaling over the p-adic numbers and a four-seat test
+
+**A comparison with the same total order.** Put the orders $(p,p,1,1)$ around a four-cycle, then swap the middle two. Both prime sums vanish. The first image is $p\mathcal O$ and the second is $\mathcal O$ under the hypotheses of Note 2. [FourCycle.lean](FourCycle.lean) proves both images for the normalized convolution. The [curve computation](inert-jets.md#the-same-orders-in-a-different-arrangement) checks the minima directly at 3 and 13. The same multiplier $1+b_3^2$ attains both minima at both primes.
+
+**Formal progress.** [Rescaling.lean](Rescaling.lean) proves the binomial unit condition and derives the coefficient equations assumed by [CoefficientDescent.lean](CoefficientDescent.lean) from a rescaling identity for Mathlib power series. [PadicRescaling.lean](PadicRescaling.lean) applies the criterion to the norm unit ball in $\mathbb C_p$. The declarations in all nine local modules passed kernel replay. The Mathlib imports were taken from the pinned dependency cache.
+
+**Scope.** The corrected CM series must still be shown in Lean to satisfy the symmetry, rescaling and low-degree hypotheses. The calculation tests a local feature that a proposed geometric theory could explain. It leaves originality and the global construction open.
+
 ## Open questions
 
 - [ ] **Source lattice.** Identify which integral multipliers arise from allowed sections. Compute the elementary divisors of the scaled Hecke operator in a small example and compare them with the index allowed in [MarkOperator](https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/New/UpperBound/Divisibility/MarkOperator.lean#L14-L53).
-- [ ] **Proof review.** Seek independent review. Derive the split coefficient identities in Section 3 of Note 4 in Lean and connect the local lemmas to the CM theta series and derivative functional.
+- [ ] **Proof review.** Seek independent review. Construct the integral factor $V$ in Section 3 of Note 4 from theta addition in Lean, prove the low-degree estimate for the corrected CM series, and connect the local lemmas to the derivative functional.
 - [ ] **Higher orders.** Explain when the integral factor changes the lower bound, starting with the order (0, 0, 0, 8) at 3.
 - [ ] **Global compatibility.** Test the comparison at ramified primes and across levels, then identify what additional data would supply the Archimedean metric.

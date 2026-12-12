@@ -1,4 +1,6 @@
-import Init
+module
+
+public import Init
 
 /-!
 Binary integrality by comparing one coefficient after X ↦ (1+T)X.
@@ -6,6 +8,7 @@ The formal series identity is an input, represented by its ordinary
 coefficient equations. The indexing constraints explicitly encode the
 three factors U(X,Y,T) f(X,Y) f(TX,Y), with U(0,0,T) = 1.
 -/
+@[expose] public section
 namespace CoefficientDescent
 open Lean.Grind
 set_option autoImplicit false

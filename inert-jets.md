@@ -342,6 +342,21 @@ They have 3-adic valuations 4 and 2 respectively. The second exhibits the minimu
 | 3 | $(54,0,0,2)$ | $183/10$ | 18 | 18 | 18 |
 | 3 | $(81,0,0,3)$ | $549/20$ | 28 | 28 | 28 |
 
+### The same orders in a different arrangement
+
+For a four-cycle compare $(p,p,1,1)$ with $(p,1,p,1)$. Both have $S=0$ because every source has order at most $p$ and every destination has order at least one. Both start with $\sum_i\lfloor\nu_i/p\rfloor=2$. Only the two positions with order $p$ can send a term. When adjacent, the incoming term uses one of the $p$ derivatives needed by the second sender. One move fits, but two cannot. When opposite, the two terms use disjoint pairs and both fit. This yields image ideals $p\mathcal O$ and $\mathcal O$, respectively.
+
+[FourCycle.lean](FourCycle.lean) proves these two images for the finite convolution in [Note 3](verification.md) under its unit-weight hypothesis. The combinatorial calculation only needs $p>1$. Applying it to the theta lattice requires the CM and frame hypotheses in Section 1.
+
+There is also a check directly on the curve. Keep the same function $F=\Theta(1+b_3^2)$ with the Fourier parameters defined above. At 3 the ordinary derivatives are
+
+$$
+\partial^{(3,3,1,1)}F(0)=-41\,136\,291\,840,\qquad
+\partial^{(3,1,3,1)}F(0)=4\,721\,728\,000.
+$$
+
+Their respective valuations are 1 and 0. At 13, orders $(13,13,1,1)$ and $(13,1,13,1)$ give the same pair of valuations. At both primes `check_seating` in [verify_jets.py](verify_jets.py) computes these witnesses and checks their optimality by direct enumeration of the parameter generators.
+
 ### Reproduction and coverage
 
 Run the [calculation](integral_jets.py) and the [checks](verify_jets.py) from the same directory with Python 3.10 or later. They use only the standard library.

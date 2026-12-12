@@ -132,7 +132,15 @@ Suppose $h_{ij}=[X^iY^j]H$ is nonintegral with $i+j$ minimal. Then $i+j\ge q>2p$
 
 Compare $[T^r X^iY^j]$ in the split identity. The left side is $\binom ir h_{ij}$. On the right, terms using positive $X,Y$ degree of $V$ involve only lower total degrees of both copies of $H$. For the remaining terms $V(0,0,T)=1$, so the $X$-degrees in the two copies must be $i-r$ and $r$. Both are positive, and each factor again uses a lower total degree. Thus the right side is integral, contradicting the choice of $h_{ij}$.
 
-This proves $H\in R^\times$ and hence $G(X+Y)\in R^\times$. [CoefficientDescent.lean](CoefficientDescent.lean) proves the coefficient argument by induction given the two split coefficient equations, an interior unit binomial for each $p<i<q$ and the low-degree bound. The auxiliary variable $T$ has no truncation. Substituting $(1+T)X$ for $X$ respects $X^q=0$.
+This proves $H\in R^\times$ and hence $G(X+Y)\in R^\times$. The auxiliary variable $T$ has no truncation. Substituting $(1+T)X$ for $X$ respects $X^q=0$.
+
+### Which part Lean checks
+
+[CoefficientDescent.lean](CoefficientDescent.lean) proves the induction from ordinary coefficient equations, an interior binomial unit and the low-degree bound. [Rescaling.lean](Rescaling.lean) now derives the first two inputs for Mathlib power series over a commutative ring with a local subring of residue characteristic $p$. These are the steps in the proof.
+
+1. `probe` uses the [binomial congruence in Mathlib][lucas] in the case $p\mid i$. `detect` then inverts the chosen binomial in the local subring.
+2. `split_of_rescales` uses iterated power series, with outer variable $X$, inner variable $Y$, and polynomial coefficients in $T$. It takes the rescaling identity above as a polynomial equality for each $X^iY^j$ in the box, with $V$ integral and $V(0,0,T)=1$. Two applications of the product formula give the admissible terms. The proof extracts their coefficients of $T^r$ and removes the zero terms. Symmetry supplies the other direction.
+3. [PadicRescaling.lean](PadicRescaling.lean) realizes the subring as the norm unit ball of $\mathbb C_p$, matching the [upstream definition][integers]. It derives residue characteristic $p$ from $\lVert p\rVert < 1$. For a symmetric series satisfying the rescaling identity and the low-degree bound, `padic_integral` proves $\lVert [X^iY^j]H\rVert\le1$ throughout the box.
 
 ### From pairs to any number of variables
 
@@ -215,9 +223,9 @@ The 33,345 orbits account for 43,437,346 positions **per series**. These positio
 
 ## 6. What remains to verify
 
-Run `make check` for the exact computations and `make check-lean FRESH=1` to compile and replay all six local modules and their imports. The current Lean coverage consists of coefficient descent, polarization, parameter spanning, the polynomial lift and denominator cancellation in the appendix, and the [finite convolution image](ExactJets.lean). The last gives the valuation formula in [Note 3](verification.md) once the lattice and its scalar weights are identified.
+Run `make check` for the exact computations. The seven standard-library modules use `make check-lean`, with `FRESH=1` to include imported declarations. The two additional Mathlib modules use `make check-mathlib`, which checks the local declarations against their imported environment. [README.md](README.md) gives the cache command. [ExactJets.lean](ExactJets.lean) gives the valuation formula in [Note 3](verification.md) once the lattice and its scalar weights are identified.
 
-A full formal proof still needs to connect the [upstream CM inputs][source] to the truncated ring, derive the split coefficient equations and their binomial unit condition in Section 3, and assemble the exponential, frame and derivative calculations in that ring. The new route bypasses the parity extraction in the appendix. The source check here read the pinned declarations without rebuilding the upstream project. The computations only test the indicated curve and ranges. Neither the source check nor the local proof determines which multipliers arise globally or establishes priority for the result.
+The remaining formal task in Section 3 is to instantiate the theorem with the corrected CM series $H$. In particular, one needs to produce $V$ from theta addition and establish the low-degree bound from the [upstream CM inputs][source]. One must also assemble the exponential, frame and derivative calculations in the truncated ring. This route bypasses the parity extraction in the appendix. The source check read the pinned declarations without rebuilding the upstream project. The computations test the indicated curve and ranges. The global source lattice and priority for the result remain open.
 
 ## Appendix. Checking the earlier binary denominator argument
 
@@ -253,6 +261,8 @@ $$
 
 There is only one factor $p$ in $(p+j)!$. After clearing denominators the numerator vanishes modulo $p$ by [BinaryCancellation.lean](BinaryCancellation.lean). This proves integrality through the top of the binary box. Restoring the integral remainder gives $G(X+Y)\in R^\times$.
 
+[integers]: https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/Lib/General/Algebra/AdicCompletion.lean#L123-L154
+[lucas]: https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Nat/Choose/Lucas.lean#L105-L116
 [resolution]: https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/New/Derivatives/FormalGroup/Resolution.lean#L115-L128
 [frame]: https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L244-L276
 [cm]: https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/Lib/CM/Sigma/Basic.lean#L648-L705

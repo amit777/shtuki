@@ -11,3 +11,4 @@ __pycache__/
 *.olean
 *.olean.*
 *.ilean
+/.lake/

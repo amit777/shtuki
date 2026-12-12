@@ -67,6 +67,25 @@ def check_generators(curve, p):
           f" {loose} strict after rounding the general bound, largest gap {worst}")
 
 
+def check_seating(p):
+    """Compare the same multiplier 1 + b_3^2 with the entire local image."""
+    curve = CMJets(2*p + 2)
+    adjacent = (p, p, 1, 1)
+    alternating = (p, 1, p, 1)
+    assert sorted(adjacent) == sorted(alternating)
+    values = []
+    for nu, expected in ((adjacent, 1), (alternating, 0)):
+        assert orbit_degree(nu, p) == 0
+        derivative = curve.theta(nu) + curve.jet(nu, (3, 3))
+        actual, _ = curve.minimum(nu, p)
+        assert actual == valuation(derivative, p) == expected == first_box(nu, p)
+        values.append(derivative)
+    if p == 3:
+        assert values == [-41136291840, 4721728000]
+    print(f"p={p}  adjacent and alternating orders give minima 1 and 0"
+          " with the same multiplier 1 + b_3^2")
+
+
 def check_examples(curve):
     assert pow((-9239) % 23, 11, 23) == 22 and -23 % 5 == 2
     assert Q(100, 23) - 3 == Q(31, 23)
@@ -97,6 +116,7 @@ if __name__ == "__main__":
     check_examples(curve)
     for prime in (3, 13):
         check_curve(prime)
+        check_seating(prime)
     check_entire_box(curve)
     for prime in (3, 13):
         check_generators(curve, prime)
