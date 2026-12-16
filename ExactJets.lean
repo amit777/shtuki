@@ -1,4 +1,6 @@
-import Init
+module
+
+public import Init
 
 /-!
 Finite coefficient calculation for the integral CM jet problem.
@@ -9,6 +11,7 @@ is a finite convolution. The coefficient for a feasible vector n is a unit times
 We prove its image is exactly the multiples of π^(base - M). No p-adic analysis
 or statement about theta functions is assumed to be formalized here.
 -/
+@[expose] public section
 namespace ExactJets
 open Lean.Grind
 set_option autoImplicit false

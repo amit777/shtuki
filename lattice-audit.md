@@ -1,7 +1,7 @@
 ---
 title: "When does the theta lattice equal the exponential lattice?"
 subtitle: "An exact frame criterion and a ramified counterexample"
-date: "12 December 2026"
+date: "16 December 2026"
 lang: en
 ---
 
@@ -9,7 +9,7 @@ lang: en
 
 Section 3 gives a shorter proof. A variable rescaling forces any first nonintegral coefficient into degrees below $p^2$, where the one-variable estimate already applies after correction. This avoids computing the second logarithm coefficient. The appendix checks the earlier argument separately.
 
-This is a follow-up audit by the same project. It checks the argument against pinned Lean declarations, proves four more algebraic steps in Lean and tests the corrected series directly. An independent external review and an end-to-end Lean proof remain open.
+**Lean status.** [CMCriterion.criterion](CMCriterion.lean) proves the frame equivalence, and [CMImage.image](CMImage.lean) proves the exact jet image. The formal proof uses the [direct argument in all variables](#a-direct-proof-in-all-variables) below. The earlier binary route remains here for comparison.
 
 ## 1. The criterion
 
@@ -134,7 +134,7 @@ Compare $[T^r X^iY^j]$ in the split identity. The left side is $\binom ir h_{ij}
 
 This proves $H\in R^\times$ and hence $G(X+Y)\in R^\times$. The auxiliary variable $T$ has no truncation. Substituting $(1+T)X$ for $X$ respects $X^q=0$.
 
-### Which part Lean checks
+### Formal checks for the binary route
 
 [CoefficientDescent.lean](CoefficientDescent.lean) proves the induction from ordinary coefficient equations, an interior binomial unit and the low-degree bound. [Rescaling.lean](Rescaling.lean) now derives the first two inputs for Mathlib power series over a commutative ring with a local subring of residue characteristic $p$. These are the steps in the proof.
 
@@ -157,6 +157,44 @@ J(u+v+w)+J(u)+J(v)+J(w)=J(u+v)+J(u+w)+J(v+w).
 $$
 
 [Polarization.lean](Polarization.lean) proves this identity and the finite induction from vanishing on single entries and pairs. No torsion restriction on the target is needed. Apply it to the list $(c_i z_i,c_i^p z_i^p)$. For two distinct entries the substitutions $X=c_i z_i$, $Y=c_j z_j$ preserve both truncations, and $Y=0$ handles one entry. The sum of the list is exactly $(L,L^{[p]})$, proving the one-form input.
+
+### A direct proof in all variables
+
+The [Lean proof of the corrected series](CMForm.lean) uses a different argument. It tests the first possible denominator directly on the parallelogram identity. The same test works in every dimension and allows the forms to overlap.
+
+For an integral vector $x$ let $L_x=\sum x_i z_i$, $B_x=\sum x_i^p z_i^p$ and put
+
+$$
+G_x=\vartheta(L_x)\exp(-a B_x L_x/p).
+$$
+
+The low-degree argument above applies to any $L_x$. [CMCorrection.lean](CMCorrection.lean) proves the one-variable estimate from the CM logarithm, and [FrobForm.lean](FrobForm.lean) handles the difference $L_x^p-B_x$. For the higher degrees use
+
+$$
+G_{x+y}G_{x-y}=G_x^2 G_y^2 V_{x,y},\qquad
+V_{x,y}\in R,\quad V_{x,y}(0)=1.
+$$
+
+Here is why $V_{x,y}$ is integral. [ThetaAddition.lean](ThetaAddition.lean) takes Taylor series on each complex line through zero. [SeriesLines.lean](SeriesLines.lean) recovers the full identity by testing each homogeneous component over an infinite field. Only then do we map coefficients to $K$ and substitute the forms. The theta contribution is $1-X(L_x)X(L_y)$, where $X$ is the translated coordinate. Its integrality follows from the formal group law. The remaining exponent is the sum, over the two signs, of
+
+$$
+-aL_{x\pm y}\sum_i z_i^p\frac{(x_i\pm y_i)^p-x_i^p\mp y_i^p}{p}.
+$$
+
+The fractions are integral by the binomial theorem. For each sign and each $i$, the factor $z_i^p$ forces the $p$-th power of that summand to vanish in the box. [FrobErrors.lean](FrobErrors.lean) exponentiates the summands separately.
+
+Suppose $c=[z^e]G_{\mathbf 1}$ is nonintegral, with $|e|$ minimal in the box. Then $|e|\ge p^2$. Scaling gives $[z^e]G_x=c\,M(x)$ where $M(x)=\prod_i x_i^{e_i}$. Compare the coefficient of $z^e$ above. All products of lower terms and the contribution from $V_{x,y}$ are integral, so
+
+$$
+c\big(M(x+y)+M(x-y)-2M(x)-2M(y)\big)\in\mathcal O.
+$$
+
+If the bracket were a unit, $c$ would be integral. Hence $M$ satisfies the parallelogram identity over the residue field. [BoxDescent.lean](BoxDescent.lean) checks this reduction. [QuadraticTest.lean](QuadraticTest.lean) rules it out as follows.
+
+* If three distinct coordinates $i,j,k$ occur, set $x=\mathbf 1$, $y_i=-1$, $y_j=1$ and all other $y$ coordinates zero. Then $M(x+y)=M(x-y)=M(y)=0$ while $M(x)=1$. This contradicts odd characteristic.
+* One coordinate cannot supply degree $p^2$. With two, some exponent $b$ satisfies $p<b<p^2$. Set all other coordinates of $x$ to one and those of $y$ to zero. The identity becomes $(s+t)^b+(s-t)^b=2s^b$. Taking $s=t$ gives $(2t)^b=2t^b$. Now take $s=T+1$, $t=T-1$ and cancel 2 to get $(T+1)^b=T^b+1$. The residue field of $\mathbb C_p$ is infinite, so this holds as a polynomial identity. But $\binom b1$ if $p\nmid b$, or $\binom bp$ otherwise, is an interior coefficient nonzero modulo $p$ by [Rescaling.probe](Rescaling.lean).
+
+This proves integrality of $G_{\mathbf 1}$ throughout the box. Scaling gives the assertion for every integral $x$. The argument uses the residue field only to test whether a scalar is a unit. The separate frame calculation keeps the full ideal $(p)$.
 
 ## 4. Counterexample for the residue field
 
@@ -221,11 +259,13 @@ This follows by choosing $j$ copies of $z_i^p$ for each $i$ and distributing the
 
 The 33,345 orbits account for 43,437,346 positions **per series**. These positions are related by symmetry. Two negative controls at each prime detect valuation $-1$ when the correction is omitted at $(p,1)$ or when the logarithm coefficient $b/p^2$ in the appendix is increased by $1/p^2$ and the coefficient at $(2p,p(p-1))$ is tested. The ramified calculation uses exact arithmetic in $\mathbb Q(\sqrt5)$.
 
-## 6. What remains to verify
+## 6. Formal results and remaining checks
 
-Run `make check` for the exact computations. The seven standard-library modules use `make check-lean`, with `FRESH=1` to include imported declarations. The two additional Mathlib modules use `make check-mathlib`, which checks the local declarations against their imported environment. [README.md](README.md) gives the cache command. [ExactJets.lean](ExactJets.lean) gives the valuation formula in [Note 3](verification.md) once the lattice and its scalar weights are identified.
+[CMCriterion.lean](CMCriterion.lean) proves all three implications in Section 1. Its equality of lattices means that the two families realize exactly the same coefficient arrays for all $0\le e_i<p^2$ simultaneously. [FrameConverse.lean](FrameConverse.lean) reads the entries of the frame error at degree $p+1$. [Frame.lean](Frame.lean) separates the error into monomials and [FrameInverse.lean](FrameInverse.lean) recovers the integral left inverse.
 
-The remaining formal task in Section 3 is to instantiate the theorem with the corrected CM series $H$. In particular, one needs to produce $V$ from theta addition and establish the low-degree bound from the [upstream CM inputs][source]. One must also assemble the exponential, frame and derivative calculations in the truncated ring. This route bypasses the parity extraction in the appendix. The source check read the pinned declarations without rebuilding the upstream project. The computations test the indicated curve and ranges. The global source lattice and priority for the result remain open.
+[CMParameters.lean](CMParameters.lean) uses the original translated $Y$-coordinate. [BoxSpan.lean](BoxSpan.lean) lifts arbitrary coefficients through the parameter ring one total degree at a time, even after multiplication by an integral series with constant term one. [SeriesImage.lean](SeriesImage.lean) derives the finite exponential expansion and factorial weights used in [ExactJets.lean](ExactJets.lean). Finally [CMImage.image](CMImage.lean) gives the full derivative ideal in [Note 3](verification.md) directly for the upstream theta product.
+
+See the [reproduction instructions](README.md#reproduce-the-lean-proofs) for the pinned dependencies and kernel replay. The proof assumes the frame congruence and uses the upstream CM declarations as imports. Independent review, the image of the global section space, the general behavior beyond this box, and priority for the result remain open.
 
 ## Appendix. Checking the earlier binary denominator argument
 

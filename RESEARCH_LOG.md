@@ -55,9 +55,23 @@ Entries record what changed, how it was checked, and where the argument stops. T
 
 **Scope.** The corrected CM series must still be shown in Lean to satisfy the symmetry, rescaling and low-degree hypotheses. The calculation tests a local feature that a proposed geometric theory could explain. It leaves originality and the global construction open.
 
+## 2026-12-16 · Complete local proof in Lean
+
+**Exact image.** [CMImage.image](CMImage.lean) proves that the derivative values of the upstream CM theta product with arbitrary integral parameter multipliers form precisely $p^{s-M}\mathcal O$. It starts with an odd inert prime, integral forms satisfying the frame congruence, and orders below $p^2$ in each coordinate. A single upper bound on total order would miss part of the theorem. Each multiple is attained.
+
+**Frame equivalence.** [CMCriterion.criterion](CMCriterion.lean) proves the equivalence between the frame congruence modulo $(p)$ and equality of the full coefficient lattices. [CMCriterion.necessary](CMCriterion.lean) only needs membership of the single theta product. [FrameInverse.lean](FrameInverse.lean) derives an integral left inverse. Agreement of individual jet ideals alone is a different condition.
+
+**Proof method.** The [all-variable argument](lattice-audit.md#a-direct-proof-in-all-variables) uses the parallelogram identity of the corrected theta family up to an integral factor. A first bad coefficient would make a high-degree monomial quadratic over the infinite residue field. Three distinct coordinates contradict the identity directly. With two, an interior binomial coefficient gives the contradiction. This uses the binomial lemma from the earlier work and bypasses the auxiliary rescaling identity in the binary proof.
+
+**Four seats.** [CMFourCycle.seats](CMFourCycle.lean) specializes the exact image to $(p,p,1,1)$ and $(p,1,p,1)$ for the same CM lattice and cyclic frame. The first image is $p\mathcal O$ and the second is $\mathcal O$.
+
+**Checks.** `make check` repeated the exact arithmetic tests. `make check-lean FRESH=1` and `make check-cm` together cover 26 distinct local Lean modules. The CM modules replay serially to limit memory use. The main theorems report only `propext`, `Classical.choice` and `Quot.sound`. See [reproduction instructions](README.md#reproduce-the-lean-proofs). The CM build used cached dependencies for [upstream revision d2b019f](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e) and replayed local declarations against those imports. The proof concerns the local theorem. The upstream RH proof was not independently replayed.
+
+**Scope.** The existence of the prescribed frame in a global application, the image obtained by restricting the multiplier space to global sections, and the geometric interpretation require separate arguments. No claim of priority follows from the kernel check.
+
 ## Open questions
 
 - [ ] **Source lattice.** Identify which integral multipliers arise from allowed sections. Compute the elementary divisors of the scaled Hecke operator in a small example and compare them with the index allowed in [MarkOperator](https://github.com/leanprover-community/riemann-hypothesis/blob/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e/src/New/UpperBound/Divisibility/MarkOperator.lean#L14-L53).
-- [ ] **Proof review.** Seek independent review. Construct the integral factor $V$ in Section 3 of Note 4 from theta addition in Lean, prove the low-degree estimate for the corrected CM series, and connect the local lemmas to the derivative functional.
+- [ ] **Proof review.** Seek independent review of the statement, its interpretation and its relation to earlier results. Verify the global application of the frame hypotheses separately.
 - [ ] **Higher orders.** Explain when the integral factor changes the lower bound, starting with the order (0, 0, 0, 8) at 3.
 - [ ] **Global compatibility.** Test the comparison at ramified primes and across levels, then identify what additional data would supply the Archimedean metric.

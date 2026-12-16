@@ -1,15 +1,15 @@
 ---
 title: "Verifying the integral theta-jet formula"
 subtitle: "A two-variable proof and a counterexample at the first excluded order"
-date: "12 December 2026"
+date: "16 December 2026"
 lang: en
 ---
 
 **Verdict.** The exact formula in [the integral test](inert-jets.md) follows under its stated CM, frame and degree hypotheses. The strict cutoff matters. At a pair of distinct neighboring places, orders $(p^2,1)$ give valuation $p$, while extending the formula would give $p-1$.
 
-This second proof uses a two-variable parity calculation. It avoids the three-variable extraction of a logarithm coefficient and the Artin–Hasse exponential in the first argument. The analytic reduction is a written argument using the cited upstream results. The claim concerns the full local lattice with arbitrary integral parameter multipliers. It does not determine the minimum over a smaller space of global sections or establish originality.
+This second proof uses a two-variable parity calculation. It avoids the three-variable extraction of a logarithm coefficient and the Artin–Hasse exponential in the first argument. The [end-to-end Lean proof](CMImage.lean) reaches the same result through a [direct argument in all variables](lattice-audit.md#a-direct-proof-in-all-variables). The claim concerns the full local lattice with arbitrary integral parameter multipliers. It does not determine the minimum over a smaller space of global sections or establish originality.
 
-The [follow-up audit](lattice-audit.md) checks additional steps in Lean and shows that the frame congruence alone implies the integral left inverse. It proves the converse for the lattice identity in Section 3 and gives a counterexample to reducing only modulo the maximal ideal.
+The [follow-up audit](lattice-audit.md) shows that the frame congruence alone implies the integral left inverse. It proves the converse for the lattice identity in Section 3 and gives a counterexample to reducing only modulo the maximal ideal.
 
 ## 1. Statement and inputs
 
@@ -160,7 +160,7 @@ u_n=\frac{\nu!}{p^s}\frac{(aU)^{|n|}}{\prod_i n_i!}\in\mathcal O^\times .
 $$
 Here $H_\alpha=[z^\alpha]H$. All terms are divisible by $p^{s-M}$. For a maximizer $n_*$ choose just the monomial $H=u_{n_*}^{-1}t z^{\nu-m(n_*)}$ for arbitrary $t\in\mathcal O$. It gives exactly $p^{s-M}t$. This proves both inclusions in the asserted ideal equality.
 
-[ExactJets.lean](ExactJets.lean) treats the finite convolution over a general semiring. It proves the existence of an enumeration without duplicates, recovery of the counts, existence of a maximum, the bound $|n|\le s$ and equality of the image with all multiples of the stated power. Its inputs include the convolution form and the fact that its scalar weights are units. Sections 1–3 and the expansion above supply those inputs by hand.
+[ExactJets.lean](ExactJets.lean) treats the finite convolution over a general semiring. It proves the existence of an enumeration without duplicates, recovery of the counts, existence of a maximum, the bound $|n|\le s$ and equality of the image with all multiples of the stated power. [SeriesImage.lean](SeriesImage.lean) derives the convolution and unit weights from substituted power series exponentials. [CMImage.lean](CMImage.lean) links that calculation to the original CM jet pairing with arbitrary integral parameter multipliers.
 
 ## 5. The cutoff cannot be increased by one
 
@@ -185,7 +185,7 @@ Run `make check` with Python 3.10 or newer. In addition to the earlier curve che
 
 For a separate two-cycle at $p=5$, take $L_r=\mathrm i^rX+\mathrm i^{-r}Y$ for $r=0,1,2,3$ with multiplicities 4. Here $\mathrm i^2=-1$. Fourier inversion gives the left inverse and $U=16$ by orthogonality. The program computes the theta product by logarithmic differentiation and uses minima over lower coefficients, checking all 625 orders against the formula.
 
-Run `make check-lean` with Lean `4.37.0-rc1` and its standard library. The Lean files print the axiom dependencies of the main results. They use only standard Lean axioms. The analytic reduction, the matching of the abstract convolution with the CM lattice, and the boundary proof have not been formalized. No verification of the entire upstream RH development is claimed.
+Run `make check-cm` with the [pinned dependencies](README.md#reproduce-the-lean-proofs) for the local theorem. The [lattice criterion](CMCriterion.lean) and [image theorem](CMImage.lean) use only standard Lean axioms. The argument at the first excluded order in Section 5 remains a written proof with a numerical check. The imported upstream development is a dependency of the local verification.
 
 **Related work.** The original [real flow constraints][flow] and [Banks's account of partner derivatives][banks] already describe the shared cost. A [two-variable calculation in Shtuka Observatory][other] uses an integer maximum with digit-sum weights for a family with freely varying integral factors *after rescaling*. Its two-variable expression agrees with the specialization of the arbitrary-degree lower bound in the first note on jets. For a two-cycle every larger odd exponent reaches the same partner and can be replaced by the first exponent, combining counts by superadditivity of the weights. It is essential to specify which lattice the minimum ranges over. For example, at 5 and orders $(24,0)$ the free rescaled model gives 3, while the integral CM parameter lattice gives 4.
 
